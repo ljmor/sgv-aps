@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGV-APS - Productos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>SGV-APS - Artesanías del Pueblo Saraguro</h1>
+
+    <nav>
+        <a href="index.html">Productos</a>
+        <a href="pedidos.html">Pedidos</a>
+        <a href="eventos.html">Eventos</a>
+    </nav>
+
+    <div id="mensaje"></div>
+
+    <h2>Registrar Producto</h2>
+    <form id="formProducto" onsubmit="crearProducto(event)">
+        <label for="tipo">Tipo:</label>
+        <input type="text" id="tipo" required placeholder="collar, arete, manilla...">
+
+        <label for="diseno">Diseño:</label>
+        <input type="text" id="diseno" required placeholder="Descripción del diseño">
+
+        <label for="materiales">Materiales:</label>
+        <input type="text" id="materiales" required placeholder="Chaquiras, hilo, plata...">
+
+        <label for="precio">Precio ($):</label>
+        <input type="number" id="precio" step="0.01" required placeholder="0.00">
+
+        <label for="stock">Stock:</label>
+        <input type="number" id="stock" required placeholder="0">
+
+        <label for="artesana">Artesana Responsable:</label>
+        <input type="text" id="artesana" required placeholder="Nombre de la artesana">
+
+        <label for="destacado">
+            <input type="checkbox" id="destacado"> Producto Destacado (para promoción)
+        </label>
+
+        <button type="submit">Guardar Producto</button>
+    </form>
+
+    <h2>Lista de Productos</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tipo</th>
+                <th>Diseño</th>
+                <th>Materiales</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Artesana</th>
+                <th>Destacado</th>
+            </tr>
+        </thead>
+        <tbody id="tablaProductos">
+        </tbody>
+    </table>
+
+    <script src="app.js"></script>
+    <script>
+        // Cargar productos al iniciar
+        cargarProductos();
+    </script>
+</body>
+</html>

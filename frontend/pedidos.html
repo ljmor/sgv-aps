@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGV-APS - Pedidos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>SGV-APS - Artesanías del Pueblo Saraguro</h1>
+
+    <nav>
+        <a href="index.html">Productos</a>
+        <a href="pedidos.html">Pedidos</a>
+        <a href="eventos.html">Eventos</a>
+    </nav>
+
+    <div id="mensaje"></div>
+
+    <h2>Crear Pedido</h2>
+    <form id="formPedido" onsubmit="crearPedido(event)">
+        <label for="cliente">Cliente:</label>
+        <input type="text" id="cliente" required placeholder="Nombre del cliente">
+
+        <label for="tipoCliente">Tipo de Cliente:</label>
+        <select id="tipoCliente" required>
+            <option value="local">Local</option>
+            <option value="turista">Turista</option>
+        </select>
+
+        <label for="productosSelect">Productos (Ctrl+Click para seleccionar varios):</label>
+        <select id="productosSelect" multiple size="5" required>
+        </select>
+
+        <label for="formaPago">Forma de Pago:</label>
+        <select id="formaPago" required>
+            <option value="efectivo">Efectivo</option>
+            <option value="transferencia">Transferencia</option>
+            <option value="tarjeta">Tarjeta</option>
+        </select>
+
+        <button type="submit">Crear Pedido</button>
+    </form>
+
+    <h2>Lista de Pedidos</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Tipo</th>
+                <th>Productos (IDs)</th>
+                <th>Estado</th>
+                <th>Forma Pago</th>
+                <th>Monto Total</th>
+            </tr>
+        </thead>
+        <tbody id="tablaPedidos">
+        </tbody>
+    </table>
+
+    <script src="app.js"></script>
+    <script>
+        // Cargar datos al iniciar
+        cargarProductosEnSelect();
+        cargarPedidos();
+    </script>
+</body>
+</html>

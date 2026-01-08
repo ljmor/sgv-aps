@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGV-APS - Eventos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>SGV-APS - Artesanías del Pueblo Saraguro</h1>
+
+    <nav>
+        <a href="index.html">Productos</a>
+        <a href="pedidos.html">Pedidos</a>
+        <a href="eventos.html">Eventos</a>
+    </nav>
+
+    <div id="mensaje"></div>
+
+    <h2>Registrar Evento/Feria</h2>
+    <form id="formEvento" onsubmit="crearEvento(event)">
+        <label for="nombre">Nombre del Evento:</label>
+        <input type="text" id="nombre" required placeholder="Feria de Artesanías...">
+
+        <label for="fecha">Fecha:</label>
+        <input type="date" id="fecha" required>
+
+        <label for="descripcion">Descripción:</label>
+        <textarea id="descripcion" rows="3" required placeholder="Descripción del evento..."></textarea>
+
+        <button type="submit">Registrar Evento</button>
+    </form>
+
+    <h2>Lista de Eventos</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Fecha</th>
+                <th>Descripción</th>
+            </tr>
+        </thead>
+        <tbody id="tablaEventos">
+        </tbody>
+    </table>
+
+    <h2>Productos Destacados</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tipo</th>
+                <th>Diseño</th>
+                <th>Precio</th>
+                <th>Artesana</th>
+            </tr>
+        </thead>
+        <tbody id="tablaDestacados">
+        </tbody>
+    </table>
+
+    <script src="app.js"></script>
+    <script>
+        // Cargar eventos y productos destacados al iniciar
+        cargarEventos();
+        cargarProductosDestacados();
+    </script>
+</body>
+</html>
